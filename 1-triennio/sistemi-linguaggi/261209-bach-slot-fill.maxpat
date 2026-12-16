@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 65.0, 100.0, 1444.0, 848.0 ],
+        "rect": [ 34.0, 100.0, 1444.0, 848.0 ],
         "boxes": [
             {
                 "box": {
@@ -458,7 +458,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 628.6666666666666, 312.6666666666667, 205.99999999999997, 35.0 ],
-                    "text": "[slotinfo [4 [name $1] [type floatlist] [key w] [range 0. 1.]]]"
+                    "text": "[slotinfo [4 [name $1 ] [type floatlist] [key w] [range 0. 1.]]]"
                 }
             },
             {
@@ -611,7 +611,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 318.33333333333326, 256.66666666666674, 170.0, 35.0 ],
-                    "text": "[slotinfo [1 [name $1] [type function] [key a] [range 0. 1.]]]"
+                    "text": "[slotinfo [1 [name $1 ] [type function] [key a] [range 0. 1.]]]"
                 }
             },
             {
@@ -932,26 +932,12 @@
             },
             {
                 "box": {
-                    "id": "obj-101",
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 972.0, 750.0, 103.0, 22.0 ],
-                    "saved_object_attributes": {
-                        "versionnumber": 80300
-                    },
-                    "text": "bach.expr 1. - $f1"
-                }
-            },
-            {
-                "box": {
                     "id": "obj-102",
                     "maxclass": "newobj",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 972.0, 781.0, 145.0, 22.0 ],
+                    "patching_rect": [ 972.0, 806.0, 145.0, 22.0 ],
                     "saved_object_attributes": {
                         "versionnumber": 80300
                     },
@@ -965,7 +951,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "list" ],
-                    "patching_rect": [ 972.0, 812.0, 77.0, 22.0 ],
+                    "patching_rect": [ 972.0, 837.0, 77.0, 22.0 ],
                     "text": "listfunnel 24"
                 }
             },
@@ -975,7 +961,7 @@
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 972.0, 843.0, 62.0, 22.0 ],
+                    "patching_rect": [ 972.0, 868.0, 62.0, 22.0 ],
                     "text": "s from-roll"
                 }
             },
@@ -992,12 +978,673 @@
             {
                 "box": {
                     "id": "obj-105",
-                    "linecount": 9,
+                    "linecount": 22,
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 1230.0, 626.0, 205.0, 127.0 ],
-                    "text": "[slot 1] -> EG dell'operatore scelto, scritto prima del note-on: y dei punti 2-5 = EG LEVEL 1-4, rate = 1 - larghezza del segmento (approssimazione). Usa 5 punti: quelli in più vengono ignorati, se mancano si ripete l'ultimo.\n[slot 4] -> valori 0.-1. inviati a vst~ così come sono."
+                    "patching_rect": [ 1230.0, 626.0, 191.0, 301.0 ],
+                    "text": "[slot 1] -> EG dell'operatore scelto, scritto prima del note-on.\nLivelli: y dei punti 2-5 = EG LEVEL 1-4 (0.-1., Dexed li porta a 0-99).\nTempi: ogni segmento dura (x del punto seguente - x del punto) × durata della nota; [p tempi-rate] trova gli EG RATE 1-4 con cui Dexed impiega quei tempi (doppio clic per aprirlo).\nIl primo punto non si invia: in Dexed ogni nota parte da zero. Il segmento 4 (verso LEVEL 4) parte quando la nota finisce, quindi si sente dopo la fine della nota nel roll.\nUsa 5 punti: quelli in più vengono ignorati, se mancano si ripete l'ultimo.\n[slot 4] -> valori 0.-1. inviati a vst~ così come sono."
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-107",
+                    "maxclass": "newobj",
+                    "numinlets": 3,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patcher": {
+                        "fileversion": 1,
+                        "appversion": {
+                            "major": 9,
+                            "minor": 2,
+                            "revision": 1,
+                            "architecture": "x64",
+                            "modernui": 1
+                        },
+                        "classnamespace": "box",
+                        "rect": [ 120.0, 120.0, 1320.0, 860.0 ],
+                        "boxes": [
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontsize": 14.0,
+                                    "id": "obj-1",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 30.0, 15.0, 400.0, 23.5 ],
+                                    "text": "Da tempi a EG RATE di Dexed"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-2",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 30.0, 47.0, 1240.0, 34.0 ],
+                                    "text": "Il DX7 non ha tempi ma rate (0-99). Un rate è una velocità: il tempo per andare da un livello all'altro dipende anche dalla distanza fra i due livelli. Qui, per ognuno dei 4 segmenti dell'inviluppo, si cerca il rate con cui Dexed impiega il tempo richiesto. I calcoli seguono il codice di Dexed (file Source/msfa/env.cc, uguale nelle versioni 0.9.9 e 1.0.1)."
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-3",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 30.0, 89.0, 1240.0, 34.0 ],
+                                    "text": "Vale per un operatore con OUTPUT LEVEL 99, RATE SCALING 0, KEY VELOCITY 0 e senza scalatura di livello sulla tastiera, come tutti gli operatori del programma salvato in questa patch. Con valori diversi i tempi reali cambiano (per esempio, con RATE SCALING maggiore di 0 i segmenti diventano più veloci sulle note acute)."
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-4",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 30.0, 131.0, 1240.0, 34.0 ],
+                                    "text": "Limiti di Dexed: il rate è un numero intero, quindi il tempo ottenuto si scosta di solito fino a circa il 12% da quello richiesto; una salita verso un livello minore di 32 è istantanea; un segmento non dura meno di circa 1,5 ms; con rate 0 si ha il segmento più lento possibile."
+                                }
+                            },
+                            {
+                                "box": {
+                                    "comment": "durata della nota (ms)",
+                                    "id": "obj-5",
+                                    "index": 1,
+                                    "maxclass": "inlet",
+                                    "numinlets": 0,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 30.0, 187.0, 30.0, 30.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-6",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 30.0, 262.0, 198.0, 22.0 ],
+                                    "text": "vexpr $f1 * $f2 @scalarmode 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "comment": "larghezze dei 4 segmenti (llll di bach)",
+                                    "id": "obj-7",
+                                    "index": 2,
+                                    "maxclass": "inlet",
+                                    "numinlets": 0,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 220.0, 187.0, 30.0, 30.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 64.0, 193.0, 140.0, 20.0 ],
+                                    "text": "durata della nota (ms)"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-9",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 254.0, 193.0, 200.0, 20.0 ],
+                                    "text": "larghezze dei segmenti (0-1)"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-10",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "patching_rect": [ 220.0, 225.0, 125.0, 22.0 ],
+                                    "saved_object_attributes": {
+                                        "versionnumber": 80300
+                                    },
+                                    "text": "bach.portal @out t"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-11",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 320.0, 262.0, 300.0, 34.0 ],
+                                    "text": "durata di ogni segmento in ms = larghezza × durata della nota"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-12",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 3,
+                                    "outlettype": [ "", "", "" ],
+                                    "patching_rect": [ 30.0, 302.0, 60.0, 22.0 ],
+                                    "text": "t l l l"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "comment": "livelli dei punti 2-5 (llll di bach)",
+                                    "id": "obj-13",
+                                    "index": 3,
+                                    "maxclass": "inlet",
+                                    "numinlets": 0,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 900.0, 187.0, 30.0, 30.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-14",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 934.0, 193.0, 180.0, 20.0 ],
+                                    "text": "livelli dei punti 2-5 (0.-1.)"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-15",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "patching_rect": [ 900.0, 225.0, 125.0, 22.0 ],
+                                    "saved_object_attributes": {
+                                        "versionnumber": 80300
+                                    },
+                                    "text": "bach.portal @out t"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-16",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 900.0, 262.0, 144.0, 22.0 ],
+                                    "text": "vexpr round($f1 * 99.)"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-17",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 1054.0, 262.0, 230.0, 34.0 ],
+                                    "text": "livelli 0-99, arrotondati come fa Dexed"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-18",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 900.0, 302.0, 40.0, 22.0 ],
+                                    "text": "t l l"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-19",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 900.0, 342.0, 67.0, 22.0 ],
+                                    "text": "zl.slice 3"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-20",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 900.0, 382.0, 91.0, 22.0 ],
+                                    "text": "prepend 100"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-21",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 1000.0, 342.0, 215.0, 48.0 ],
+                                    "text": "livello di partenza di ogni segmento: 100 = inizio della nota (in Dexed ogni nota parte da zero)"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-22",
+                                    "linecount": 3,
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 900.0, 427.0, 330.0, 62.0 ],
+                                    "text": "vexpr (egdiscesa[$i2] > egdiscesa[$i1]) * (egsalita[$i2] - egsalita[$i1]) / 100. + (egdiscesa[$i2] < egdiscesa[$i1]) * (egdiscesa[$i1] - egdiscesa[$i2]) - ($i1 == 100) * ($i2 == 0)"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-23",
+                                    "linecount": 4,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 920.0, 499.0, 380.0, 62.0 ],
+                                    "text": "distanza da percorrere. In discesa: differenza fra i livelli interni di Dexed (tabella egdiscesa). In salita Dexed rallenta avvicinandosi al massimo: distanza dalla tabella egsalita. 0 = il livello non cambia; -1 = primo segmento verso il livello 0"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-24",
+                                    "linecount": 2,
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 30.0, 601.0, 262.0, 35.0 ],
+                                    "text": "vexpr egstatico[int(min(459\\, max(0\\, round(32. * log(max($f1 * 44.1\\, 1.))))))]"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-25",
+                                    "linecount": 2,
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 320.0, 601.0, 262.0, 35.0 ],
+                                    "text": "vexpr egstatico0[int(min(459\\, max(0\\, round(32. * log(max($f1 * 44.1\\, 1.))))))]"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-26",
+                                    "linecount": 2,
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 610.0, 601.0, 262.0, 35.0 ],
+                                    "text": "vexpr max($f2 * 16384. / (44.1 * max($f1\\, 0.01))\\, 0.0001)"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-27",
+                                    "linecount": 3,
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 610.0, 654.0, 262.0, 49.0 ],
+                                    "text": "vexpr ceil(64. * min(63\\, max(0\\, 4 * floor(log($f1) / log(2.)) - 12 + round($f1 / pow(2.\\, floor(log($f1) / log(2.)) - 2.)))) / 41.)"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-28",
+                                    "maxclass": "newobj",
+                                    "numinlets": 4,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 30.0, 798.0, 878.0, 22.0 ],
+                                    "text": "vexpr (($f4 == 0) * $f1 + ($f4 < 0) * $f2 + ($f4 > 0) * $f3) / 99."
+                                }
+                            },
+                            {
+                                "box": {
+                                    "comment": "EG RATE 1-4 (0.-1.) per vst~",
+                                    "id": "obj-29",
+                                    "index": 1,
+                                    "maxclass": "outlet",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 30.0, 843.0, 30.0, 30.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-30",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 64.0, 849.0, 450.0, 20.0 ],
+                                    "text": "EG RATE 1-4 divisi per 99 (vst~ vuole 0.-1., Dexed li rimoltiplica per 99)"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-31",
+                                    "linecount": 4,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 44.0, 644.0, 262.0, 62.0 ],
+                                    "text": "segmento fermo (il livello non cambia): Dexed aspetta un tempo preso da una sua tabella; egstatico dà il rate con l'attesa più vicina al tempo richiesto"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-32",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 334.0, 644.0, 255.0, 48.0 ],
+                                    "text": "primo segmento verso il livello 0: Dexed usa un'attesa più breve; stessa ricerca, tabella egstatico0"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-33",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 920.0, 601.0, 300.0, 34.0 ],
+                                    "text": "velocità necessaria = distanza / tempo, nelle unità interne di Dexed"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-34",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 920.0, 654.0, 300.0, 48.0 ],
+                                    "text": "rate che dà la velocità più vicina. In Dexed il rate R dà un passo (4 + q mod 4) × 2^(8 + q / 4), con q = parte intera di R × 41 / 64"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-35",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 44.0, 740.0, 262.0, 48.0 ],
+                                    "text": "scelta per ogni segmento: distanza 0 = segmento fermo, -1 = primo segmento verso 0, altrimenti segmento in movimento"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-36",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 30.0, 898.0, 870.0, 34.0 ],
+                                    "text": "Tabelle calcolate dal codice di Dexed (non modificarle). egdiscesa: livello interno per i livelli 0-99 (indice 100 = inizio della nota). egsalita: distanza in salita × 100. egstatico ed egstatico0: rate per i segmenti fermi, indicizzati da 32 × logaritmo naturale del tempo in campioni a 44100 Hz."
+                                }
+                            },
+                            {
+                                "box": {
+                                    "editor_rect": [ 100.0, 100.0, 300.0, 300.0 ],
+                                    "embed": 1,
+                                    "id": "obj-37",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "int", "bang" ],
+                                    "patching_rect": [ 30.0, 940.0, 177.0, 22.0 ],
+                                    "saved_object_attributes": {
+                                        "name": "egdiscesa",
+                                        "parameter_enable": 0,
+                                        "parameter_mappable": 0,
+                                        "range": 4096,
+                                        "showeditor": 0,
+                                        "size": 101
+                                    },
+                                    "showeditor": 0,
+                                    "size": 101,
+                                    "table_data": [ 0, 16, 16, 64, 192, 320, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1088, 1152, 1152, 1216, 1280, 1344, 1344, 1408, 1408, 1472, 1472, 1536, 1536, 1600, 1600, 1664, 1664, 1728, 1728, 1792, 1792, 1856, 1856, 1920, 1920, 1984, 1984, 2048, 2048, 2112, 2112, 2176, 2176, 2240, 2240, 2304, 2304, 2368, 2368, 2432, 2432, 2496, 2496, 2560, 2560, 2624, 2624, 2688, 2688, 2752, 2752, 2816, 2816, 2880, 2880, 2944, 2944, 3008, 3008, 3072, 3072, 3136, 3136, 3200, 3200, 3264, 3264, 3328, 3328, 3392, 3392, 3456, 3456, 3520, 3520, 3584, 3584, 3648, 3648, 3712, 3712, 3776, 3776, 3840, 3840, 0 ],
+                                    "text": "table egdiscesa @embed 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "editor_rect": [ 100.0, 100.0, 300.0, 300.0 ],
+                                    "embed": 1,
+                                    "id": "obj-38",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "int", "bang" ],
+                                    "patching_rect": [ 227.0, 940.0, 163.0, 22.0 ],
+                                    "saved_object_attributes": {
+                                        "name": "egsalita",
+                                        "parameter_enable": 0,
+                                        "parameter_mappable": 0,
+                                        "range": 65536,
+                                        "showeditor": 0,
+                                        "size": 101
+                                    },
+                                    "showeditor": 0,
+                                    "size": 101,
+                                    "table_data": [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 120, 120, 760, 760, 1471, 1471, 2182, 2182, 2893, 2893, 3604, 3604, 4404, 4404, 5204, 5204, 6004, 6004, 6804, 6804, 7719, 7719, 8633, 8633, 9547, 9547, 10462, 10462, 11528, 11528, 12595, 12595, 13662, 13662, 14728, 14728, 16008, 16008, 17288, 17288, 18568, 18568, 19848, 19848, 21448, 21448, 23048, 23048, 24648, 24648, 26248, 26248, 28382, 28382, 30515, 30515, 32648, 32648, 34782, 34782, 37982, 37982, 41182, 41182, 44382, 44382, 47582, 47582, 0 ],
+                                    "text": "table egsalita @embed 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "editor_rect": [ 100.0, 100.0, 300.0, 300.0 ],
+                                    "embed": 1,
+                                    "id": "obj-39",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "int", "bang" ],
+                                    "patching_rect": [ 410.0, 940.0, 170.0, 22.0 ],
+                                    "saved_object_attributes": {
+                                        "name": "egstatico",
+                                        "parameter_enable": 0,
+                                        "parameter_mappable": 0,
+                                        "range": 128,
+                                        "showeditor": 0,
+                                        "size": 460
+                                    },
+                                    "showeditor": 0,
+                                    "size": 460,
+                                    "table_data": [ 0, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 93, 93, 93, 93, 93, 93, 93, 93, 93, 93, 93, 93, 93, 93, 93, 93, 93, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 87, 87, 87, 87, 87, 87, 87, 87, 87, 83, 83, 83, 83, 83, 83, 80, 80, 80, 80, 80, 75, 75, 75, 75, 75, 75, 75, 72, 72, 72, 72, 72, 72, 72, 72, 71, 71, 71, 71, 71, 71, 71, 71, 69, 69, 69, 68, 68, 68, 68, 67, 67, 67, 67, 67, 66, 66, 66, 65, 65, 64, 64, 64, 64, 64, 63, 63, 63, 63, 62, 61, 61, 61, 60, 60, 60, 60, 60, 59, 59, 59, 59, 58, 58, 58, 57, 57, 57, 57, 57, 57, 55, 55, 55, 55, 54, 54, 54, 54, 54, 52, 52, 52, 52, 52, 52, 50, 50, 50, 50, 50, 50, 49, 49, 49, 49, 49, 47, 47, 47, 47, 47, 47, 46, 46, 46, 46, 46, 45, 45, 45, 45, 44, 44, 44, 43, 43, 43, 42, 42, 42, 41, 41, 41, 41, 40, 40, 40, 40, 40, 40, 38, 38, 38, 38, 38, 38, 37, 37, 36, 36, 36, 35, 35, 35, 35, 35, 34, 34, 34, 34, 33, 33, 33, 33, 32, 32, 32, 32, 30, 30, 30, 30, 30, 29, 29, 29, 29, 29, 27, 27, 27, 27, 27, 27, 25, 25, 25, 25, 25, 25, 24, 24, 24, 24, 24, 22, 22, 22, 22, 22, 21, 21, 21, 21, 21, 21, 21, 19, 19, 19, 19, 19, 18, 18, 18, 18, 18, 17, 17, 17, 16, 16, 16, 15, 15, 15, 15, 15, 14, 14, 14, 14, 13, 13, 12, 12, 12, 11, 11, 10, 10, 10, 10, 10, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 0, 0, 0 ],
+                                    "text": "table egstatico @embed 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "editor_rect": [ 100.0, 100.0, 300.0, 300.0 ],
+                                    "embed": 1,
+                                    "id": "obj-40",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "int", "bang" ],
+                                    "patching_rect": [ 600.0, 940.0, 177.0, 22.0 ],
+                                    "saved_object_attributes": {
+                                        "name": "egstatico0",
+                                        "parameter_enable": 0,
+                                        "parameter_mappable": 0,
+                                        "range": 128,
+                                        "showeditor": 0,
+                                        "size": 460
+                                    },
+                                    "showeditor": 0,
+                                    "size": 460,
+                                    "table_data": [ 0, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 54, 54, 54, 54, 54, 54, 54, 54, 54, 52, 52, 52, 52, 52, 52, 50, 50, 50, 50, 50, 49, 49, 49, 49, 49, 47, 47, 47, 47, 46, 46, 46, 46, 46, 45, 45, 45, 45, 45, 44, 44, 43, 43, 43, 42, 42, 41, 41, 41, 41, 40, 40, 40, 40, 40, 40, 38, 38, 38, 38, 38, 38, 36, 36, 36, 36, 36, 35, 35, 35, 35, 35, 34, 34, 34, 34, 33, 33, 33, 32, 32, 32, 32, 30, 30, 30, 30, 30, 29, 29, 29, 29, 29, 29, 27, 27, 27, 27, 27, 27, 25, 25, 25, 25, 25, 25, 24, 24, 24, 24, 22, 22, 22, 22, 22, 21, 21, 21, 21, 21, 21, 21, 19, 19, 19, 19, 19, 19, 18, 18, 18, 18, 17, 17, 17, 16, 16, 16, 15, 15, 15, 15, 15, 14, 14, 14, 14, 13, 13, 13, 12, 12, 11, 11, 10, 10, 10, 10, 10, 10, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ],
+                                    "text": "table egstatico0 @embed 1"
+                                }
+                            }
+                        ],
+                        "lines": [
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-6", 1 ],
+                                    "source": [ "obj-10", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-24", 0 ],
+                                    "source": [ "obj-12", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-25", 0 ],
+                                    "midpoints": [ 60.0, 551.0, 329.5, 551.0 ],
+                                    "source": [ "obj-12", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-26", 0 ],
+                                    "midpoints": [ 80.5, 531.0, 619.5, 531.0 ],
+                                    "source": [ "obj-12", 2 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-15", 0 ],
+                                    "source": [ "obj-13", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-16", 0 ],
+                                    "source": [ "obj-15", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-18", 0 ],
+                                    "source": [ "obj-16", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-19", 0 ],
+                                    "source": [ "obj-18", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-22", 1 ],
+                                    "midpoints": [ 1226.0, 328.0, 1220.5, 419.0 ],
+                                    "source": [ "obj-18", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-20", 0 ],
+                                    "source": [ "obj-19", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-22", 0 ],
+                                    "source": [ "obj-20", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-26", 1 ],
+                                    "midpoints": [ 909.5, 576.0, 862.5, 576.0 ],
+                                    "order": 1,
+                                    "source": [ "obj-22", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-28", 3 ],
+                                    "order": 0,
+                                    "source": [ "obj-22", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-28", 0 ],
+                                    "source": [ "obj-24", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-28", 1 ],
+                                    "source": [ "obj-25", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-27", 0 ],
+                                    "source": [ "obj-26", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-28", 2 ],
+                                    "source": [ "obj-27", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-29", 0 ],
+                                    "source": [ "obj-28", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-6", 0 ],
+                                    "source": [ "obj-5", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-12", 0 ],
+                                    "source": [ "obj-6", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-10", 0 ],
+                                    "source": [ "obj-7", 0 ]
+                                }
+                            }
+                        ]
+                    },
+                    "patching_rect": [ 972.0, 775.0, 128.0, 22.0 ],
+                    "text": "p tempi-rate"
                 }
             }
         ],
@@ -1035,13 +1682,15 @@
             {
                 "patchline": {
                     "destination": [ "obj-102", 1 ],
+                    "order": 0,
                     "source": [ "obj-100", 1 ]
                 }
             },
             {
                 "patchline": {
-                    "destination": [ "obj-102", 0 ],
-                    "source": [ "obj-101", 0 ]
+                    "destination": [ "obj-107", 2 ],
+                    "order": 1,
+                    "source": [ "obj-100", 1 ]
                 }
             },
             {
@@ -1054,6 +1703,12 @@
                 "patchline": {
                     "destination": [ "obj-104", 0 ],
                     "source": [ "obj-103", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-102", 0 ],
+                    "source": [ "obj-107", 0 ]
                 }
             },
             {
@@ -1369,6 +2024,14 @@
             },
             {
                 "patchline": {
+                    "destination": [ "obj-107", 0 ],
+                    "midpoints": [ 958.0, 619.0, 958.0, 769.0 ],
+                    "order": 0,
+                    "source": [ "obj-72", 2 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "obj-73", 0 ],
                     "source": [ "obj-72", 0 ]
                 }
@@ -1376,6 +2039,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-74", 2 ],
+                    "order": 1,
                     "source": [ "obj-72", 2 ]
                 }
             },
@@ -1522,7 +2186,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-103", 0 ],
-                    "midpoints": [ 330.8333333333333, 236.0, 504.0, 236.0, 504.0, 504.0, 615.0, 504.0, 615.0, 627.0, 943.0, 627.0, 943.0, 806.0 ],
+                    "midpoints": [ 330.8333333333333, 236.0, 504.0, 236.0, 504.0, 504.0, 615.0, 504.0, 615.0, 627.0, 943.0, 627.0, 943.0, 831.0 ],
                     "source": [ "obj-94", 0 ]
                 }
             },
@@ -1558,7 +2222,7 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-101", 0 ],
+                    "destination": [ "obj-107", 1 ],
                     "source": [ "obj-99", 0 ]
                 }
             }
